@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* Force dark: utilities to use .dark class instead of @media (prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==================== Light Theme (Default) ==================== */
+:root {
+  color-scheme: light;
+
+  /* Page & Surface */
+  --page: #f9fafb;
+  --surface: #ffffff;
+  --surface-hover: #f9fafb;
+  --surface-alt: #f3f4f6;
+  --surface-inset: #f9fafb;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  --text-inverted: #ffffff;
+
+  /* Brand / Primary */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #dbeafe;
+  --brand: #3b82f6;
+  --brand-hover: #2563eb;
+  --ring-primary: #3b82f6;
+
+  /* Danger */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+
+  /* Borders */
+  --border-default: #e5e7eb;
+  --border-light: #f3f4f6;
+
+  /* Divider */
+  --divide-default: #e5e7eb;
+
+  /* Status - Success */
+  --success-light: #dcfce7;
+  --success: #166534;
+
+  /* Status - Warning */
+  --warning-light: #fef9c3;
+  --warning: #854d0e;
+
+  /* Status - Error */
+  --error-light: #fee2e2;
+  --error: #991b1b;
+
+  /* Status - Info */
+  --info-light: #dbeafe;
+  --info: #1e40af;
+
+  /* Status Colors (for ORDER_STATUS_COLORS etc.) */
+  --status-orange-bg: #ffedd5;
+  --status-orange-text: #9a3412;
+  --status-purple-bg: #f3e8ff;
+  --status-purple-text: #6b21a8;
+  --status-indigo-bg: #e0e7ff;
+  --status-indigo-text: #3730a3;
+  --status-cyan-bg: #cffafe;
+  --status-cyan-text: #155e75;
+  --status-teal-bg: #ccfbf1;
+  --status-teal-text: #115e59;
+  --status-emerald-bg: #d1fae5;
+  --status-emerald-text: #065f46;
+  --status-pink-bg: #fce7f3;
+  --status-pink-text: #9d174d;
+  --status-gray-bg: #f3f4f6;
+  --status-gray-text: #6b7280;
+
+  /* Sidebar */
+  --sidebar-active-bg: #eff6ff;
+  --sidebar-active-text: #2563eb;
+  --sidebar-active-border: #2563eb;
+
+  /* Scrollbar */
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb: #c1c1c1;
+  --scrollbar-hover: #a1a1a1;
+}
+
+/* ==================== Dark Theme ==================== */
+.dark {
+  color-scheme: dark;
+
+  /* Page & Surface */
+  --page: #0a0a0f;
+  --surface: #12121a;
+  --surface-hover: #1a1a25;
+  --surface-alt: #1a1a25;
+  --surface-inset: #0a0a0f;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  --text-tertiary: #606070;
+  --text-inverted: #111827;
+
+  /* Brand / Primary */
+  --primary: #FF6B35;
+  --primary-hover: #FF8C5A;
+  --primary-light: rgba(255, 107, 53, 0.15);
+  --brand: #FF6B35;
+  --brand-hover: #FF8C5A;
+  --ring-primary: #FF6B35;
+
+  /* Danger */
+  --danger: #FF4757;
+  --danger-hover: #ff6b78;
+
+  /* Borders */
+  --border-default: #2a2a3a;
+  --border-light: #1e1e2e;
+
+  /* Divider */
+  --divide-default: #2a2a3a;
+
+  /* Status - Success */
+  --success-light: rgba(0, 217, 165, 0.15);
+  --success: #00D9A5;
+
+  /* Status - Warning */
+  --warning-light: rgba(255, 215, 61, 0.15);
+  --warning: #FFD93D;
+
+  /* Status - Error */
+  --error-light: rgba(255, 71, 87, 0.15);
+  --error: #FF4757;
+
+  /* Status - Info */
+  --info-light: rgba(58, 123, 213, 0.15);
+  --info: #3A7BD5;
+
+  /* Status Colors */
+  --status-orange-bg: rgba(255, 107, 53, 0.15);
+  --status-orange-text: #FF8C5A;
+  --status-purple-bg: rgba(168, 85, 247, 0.15);
+  --status-purple-text: #c084fc;
+  --status-indigo-bg: rgba(99, 102, 241, 0.15);
+  --status-indigo-text: #818cf8;
+  --status-cyan-bg: rgba(6, 182, 212, 0.15);
+  --status-cyan-text: #22d3ee;
+  --status-teal-bg: rgba(20, 184, 166, 0.15);
+  --status-teal-text: #2dd4bf;
+  --status-emerald-bg: rgba(16, 185, 129, 0.15);
+  --status-emerald-text: #34d399;
+  --status-pink-bg: rgba(236, 72, 153, 0.15);
+  --status-pink-text: #f472b6;
+  --status-gray-bg: rgba(96, 96, 112, 0.15);
+  --status-gray-text: #606070;
+
+  /* Sidebar */
+  --sidebar-active-bg: rgba(255, 107, 53, 0.15);
+  --sidebar-active-text: #FF6B35;
+  --sidebar-active-border: #FF6B35;
+
+  /* Scrollbar */
+  --scrollbar-track: #1a1a25;
+  --scrollbar-thumb: #2a2a3a;
+  --scrollbar-hover: #3a3a4a;
+}
+
+/* ==================== Tailwind Theme Registration ==================== */
+@theme inline {
+  /* Custom semantic colors (no conflict with Tailwind defaults) */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-inset: var(--surface-inset);
+  --color-accent: var(--primary);
+  --color-accent-hover: var(--primary-hover);
+  --color-accent-light: var(--primary-light);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+
+  /* Status */
+  --color-success-light: var(--success-light);
+  --color-success: var(--success);
+  --color-warning-light: var(--warning-light);
+  --color-warning: var(--warning);
+  --color-error-light: var(--error-light);
+  --color-error: var(--error);
+  --color-info-light: var(--info-light);
+  --color-info: var(--info);
+
+  /* Status Colors (for badge/status components) */
+  --color-status-orange-bg: var(--status-orange-bg);
+  --color-status-orange-text: var(--status-orange-text);
+  --color-status-purple-bg: var(--status-purple-bg);
+  --color-status-purple-text: var(--status-purple-text);
+  --color-status-indigo-bg: var(--status-indigo-bg);
+  --color-status-indigo-text: var(--status-indigo-text);
+  --color-status-cyan-bg: var(--status-cyan-bg);
+  --color-status-cyan-text: var(--status-cyan-text);
+  --color-status-teal-bg: var(--status-teal-bg);
+  --color-status-teal-text: var(--status-teal-text);
+  --color-status-emerald-bg: var(--status-emerald-bg);
+  --color-status-emerald-text: var(--status-emerald-text);
+  --color-status-pink-bg: var(--status-pink-bg);
+  --color-status-pink-text: var(--status-pink-text);
+  --color-status-gray-bg: var(--status-gray-bg);
+  --color-status-gray-text: var(--status-gray-text);
+
+  /* Sidebar */
+  --color-sidebar-active-bg: var(--sidebar-active-bg);
+  --color-sidebar-active-text: var(--sidebar-active-text);
+  --color-sidebar-active-border: var(--sidebar-active-border);
+
+  /* Fonts */
+  --font-sans: var(--font-noto-sans-kr), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-noto-sans-kr), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==================== Dark Mode: Override Tailwind Default Colors ==================== */
+/* This overrides Tailwind's built-in color palette so existing classes
+   like bg-white, text-gray-900, border-gray-200 etc. automatically
+   adapt to dark mode without changing any component code. */
+.dark {
+  /* NOTE: --color-white is NOT overridden here because it would break
+     text-white (button text, avatar initials, icons on colored backgrounds).
+     Instead, bg-white is handled via a separate CSS rule below. */
+
+  /* Gray palette → dark equivalents */
+  --color-gray-50: #1a1a25;
+  --color-gray-100: #1e1e2e;
+  --color-gray-200: #2a2a3a;
+  --color-gray-300: #3a3a4a;
+  --color-gray-400: #606070;
+  --color-gray-500: #707080;
+  --color-gray-600: #a0a0b0;
+  --color-gray-700: #c0c0cc;
+  --color-gray-800: #e0e0e8;
+  --color-gray-900: #ffffff;
+  --color-gray-950: #ffffff;
+
+  /* Slate palette (for admin sidebar etc.) */
+  --color-slate-50: #1a1a25;
+  --color-slate-100: #1e1e2e;
+  --color-slate-200: #2a2a3a;
+  --color-slate-300: #3a3a4a;
+  --color-slate-400: #606070;
+  --color-slate-500: #707080;
+  --color-slate-600: #a0a0b0;
+  --color-slate-700: #c0c0cc;
+  --color-slate-800: #1a1a25;
+  --color-slate-900: #12121a;
+  --color-slate-950: #0a0a0f;
+
+  /* Blue → Orange (brand swap) */
+  --color-blue-50: rgba(255, 107, 53, 0.08);
+  --color-blue-100: rgba(255, 107, 53, 0.15);
+  --color-blue-200: rgba(255, 107, 53, 0.25);
+  --color-blue-300: #FF8C5A;
+  --color-blue-400: #FF8C5A;
+  --color-blue-500: #FF6B35;
+  --color-blue-600: #FF6B35;
+  --color-blue-700: #e55a2b;
+  --color-blue-800: #cc4f25;
+  --color-blue-900: rgba(255, 107, 53, 0.15);
+
+  /* Red → bright red for dark */
+  --color-red-50: rgba(255, 71, 87, 0.1);
+  --color-red-100: rgba(255, 71, 87, 0.15);
+  --color-red-200: rgba(255, 71, 87, 0.25);
+  --color-red-300: #ff6b78;
+  --color-red-400: #FF4757;
+  --color-red-500: #FF4757;
+  --color-red-600: #FF4757;
+  --color-red-700: #ff6b78;
+  --color-red-800: #ff8a94;
+  --color-red-900: rgba(255, 71, 87, 0.15);
+
+  /* Green → teal/emerald for dark */
+  --color-green-50: rgba(0, 217, 165, 0.1);
+  --color-green-100: rgba(0, 217, 165, 0.15);
+  --color-green-200: rgba(0, 217, 165, 0.25);
+  --color-green-300: #00D9A5;
+  --color-green-400: #00D9A5;
+  --color-green-500: #00D9A5;
+  --color-green-600: #00D9A5;
+  --color-green-700: #00D9A5;
+  --color-green-800: #34d399;
+  --color-green-900: rgba(0, 217, 165, 0.15);
+
+  /* Yellow → warm yellow for dark */
+  --color-yellow-50: rgba(255, 215, 61, 0.1);
+  --color-yellow-100: rgba(255, 215, 61, 0.15);
+  --color-yellow-200: rgba(255, 215, 61, 0.25);
+  --color-yellow-400: #FFD93D;
+  --color-yellow-500: #FFD93D;
+  --color-yellow-600: #FFD93D;
+  --color-yellow-700: #FFD93D;
+  --color-yellow-800: #ffe066;
+  --color-yellow-900: rgba(255, 215, 61, 0.15);
+
+  /* Purple */
+  --color-purple-50: rgba(168, 85, 247, 0.1);
+  --color-purple-100: rgba(168, 85, 247, 0.15);
+  --color-purple-500: #c084fc;
+  --color-purple-600: #a855f7;
+  --color-purple-700: #c084fc;
+  --color-purple-800: #d8b4fe;
+
+  /* Indigo */
+  --color-indigo-50: rgba(99, 102, 241, 0.1);
+  --color-indigo-100: rgba(99, 102, 241, 0.15);
+  --color-indigo-500: #818cf8;
+  --color-indigo-600: #6366f1;
+
+  /* Emerald */
+  --color-emerald-50: rgba(16, 185, 129, 0.1);
+  --color-emerald-100: rgba(16, 185, 129, 0.15);
+  --color-emerald-500: #34d399;
+  --color-emerald-600: #10b981;
+
+  /* Orange (keep visible in dark) */
+  --color-orange-50: rgba(255, 107, 53, 0.1);
+  --color-orange-100: rgba(255, 107, 53, 0.15);
+  --color-orange-500: #FF6B35;
+  --color-orange-600: #FF6B35;
+}
+
+/* ==================== Dark Mode: bg-white → dark surface ==================== */
+/* We can't override --color-white because text-white must stay white (#fff).
+   Instead, we target background-color specifically for elements using bg-white.
+   This rule is intentionally outside @layer for higher specificity over Tailwind utilities. */
+.dark .bg-white {
+  background-color: #12121a;
+}
+
+/* Dark mode shadows: replace box-shadows with subtle borders for depth */
+.dark .shadow-sm {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.dark .shadow,
+.dark .shadow-md {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.dark .shadow-lg {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.dark .shadow-xl {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== Base Styles ==================== */
+body {
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* ==================== Native Element Overrides ==================== */
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+.dark select option {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ==================== Animation Utilities ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* ==================== Theme Preset Overrides ==================== */
+/* Theme color presets (blue, orange, green, purple, red) are applied
+   at runtime by useTheme.tsx via document.documentElement.style.setProperty().
+   The CSS variables overridden are:
+   --primary, --primary-hover, --primary-light
+   --brand, --brand-hover, --ring-primary
+   --sidebar-active-bg, --sidebar-active-text, --sidebar-active-border
+   See src/lib/theme-presets.ts for preset definitions. */
